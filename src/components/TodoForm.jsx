@@ -1,0 +1,41 @@
+import { useState } from "react";
+
+function TodoForm({ onAdd }) {
+  const [text, setText] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const trimmed = text.trim();
+
+    if (trimmed === "") {
+      setError("Tugas tidak boleh kosong!");
+      return;
+    }
+
+    onAdd(trimmed);
+    setText(""); 
+    setError("");
+  };
+
+  return (
+    <form className="todo-form" onSubmit={handleSubmit}>
+      <div className="form-row">
+        <input
+          type="text"
+          placeholder="Tulis tugas baru..."
+          value={text}
+          onChange={(e) => {
+            setText(e.target.value);
+            if (error) setError("");
+          }}
+        />
+        <button type="submit">Tambah</button>
+      </div>
+      {error && <p className="error">{error}</p>}
+    </form>
+  );
+}
+
+export default TodoForm;
